@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎬 FAKE FLIX TECH IOS - 5000+ Films & Séries</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231fb6ff' width='100' height='100'/><text x='50' y='60' font-size='48' text-anchor='middle' fill='white'>BF</text></svg>">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{height:100%;font-family:'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#0a0e27 0%,#0f1938 100%);color:#e5e7eb;overflow-x:hidden}
+    
+    header{position:sticky;top:0;z-index:1000;background:rgba(10,14,39,0.98);backdrop-filter:blur(10px);border-bottom:3px solid #1fb6ff;padding:12px 20px;box-shadow:0 8px 24px rgba(31,182,255,0.2)}
+    .header-content{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:2000px;margin:0 auto;flex-wrap:wrap}
+    .logo-section{display:flex;align-items:center;gap:12px}
+    .logo{background:linear-gradient(135deg,#1fb6ff,#10b981);padding:8px 12px;border-radius:6px;font-weight:900;font-size:1rem;color:#000;box-shadow:0 4px 12px rgba(31,182,255,0.3)}
+    .title{font-size:1.1rem;font-weight:700;color:#1fb6ff}
+    .tagline{font-size:0.75rem;color:#10b981;margin-left:8px;font-weight:600}
+    .user-info{font-size:0.8rem;color:#8a95a6;display:flex;align-items:center;gap:6px}
+    
+    .search-group{flex:1;max-width:450px;position:relative}
+    .search-input{width:100%;background:rgba(31,182,255,0.1);border:2px solid #1fb6ff;padding:10px 16px;border-radius:8px;color:#e5e7eb;font-size:0.9rem;transition:all 0.3s}
+    .search-input:focus{outline:none;background:rgba(31,182,255,0.2);box-shadow:0 0 16px rgba(31,182,255,0.4)}
+    
+    .header-buttons{display:flex;gap:8px}
+    .btn-header{background:rgba(31,182,255,0.15);border:1px solid #1fb6ff;color:#e5e7eb;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:0.85rem;font-weight:600;transition:all 0.2s}
+    .btn-header:hover,.btn-header.active{background:#1fb6ff;color:#000;transform:translateY(-2px)}
+    
+    main{max-width:2000px;margin:0 auto;padding:16px}
+    
+    .hero{background:linear-gradient(135deg,rgba(31,182,255,0.15),rgba(16,185,129,0.08)),url('https://picsum.photos/seed/hero_main/1920/400') cover center;border-radius:12px;padding:40px;margin-bottom:20px;border:2px solid #1fb6ff;min-height:300px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 12px 40px rgba(31,182,255,0.2);position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,39,0.8) 0%,transparent 100%);z-index:0}
+    .hero-content{position:relative;z-index:10;max-width:600px}
+    .hero-content h1{font-size:2rem;color:#1fb6ff;margin-bottom:12px;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+    .hero-content p{color:#8a95a6;line-height:1.6;margin-bottom:16px}
+    .hero-badges{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{background:#10b981;color:#000;padding:6px 12px;border-radius:6px;font-size:0.75rem;font-weight:700}
+    
+    .filters{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap;align-items:center}
+    .filter-btn{background:rgba(31,182,255,0.15);border:1px solid rgba(31,182,255,0.3);padding:8px 14px;border-radius:6px;color:#e5e7eb;cursor:pointer;font-size:0.85rem;font-weight:600;transition:all 0.2s}
+    .filter-btn:hover,.filter-btn.active{background:#1fb6ff;color:#000}
+    
+    .section-title{font-size:1.2rem;font-weight:700;color:#1fb6ff;margin:24px 0 14px 0;border-left:4px solid #1fb6ff;padding-left:12px}
+    
+    .movies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px;margin-bottom:20px}
+    
+    .movie-card{background:linear-gradient(135deg,rgba(15,25,56,0.8),rgba(15,25,56,0.5));border:2px solid rgba(31,182,255,0.3);border-radius:8px;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative;height:350px;display:flex;flex-direction:column}
+    .movie-card:hover{transform:translateY(-8px);border-color:#1fb6ff;box-shadow:0 12px 32px rgba(31,182,255,0.25)}
+    
+    .movie-poster{width:100%;height:220px;background-size:cover;background-position:center;position:relative;flex-shrink:0}
+    .movie-poster::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.8))}
+    .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);opacity:0;transition:opacity 0.3s;font-size:40px;z-index:5}
+    .movie-card:hover .play-overlay{opacity:1}
+    .badge-small{position:absolute;top:8px;right:8px;background:#1fb6ff;color:#000;padding:4px 8px;border-radius:4px;font-size:0.65rem;font-weight:700;z-index:10}
+    .lang-badge{position:absolute;top:8px;left:8px;background:#10b981;color:#000;padding:4px 8px;border-radius:4px;font-size:0.65rem;font-weight:700;z-index:10}
+    
+    .movie-info{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+    .movie-title{font-size:0.9rem;font-weight:700;color:#1fb6ff;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .movie-meta{font-size:0.75rem;color:#8a95a6;display:flex;justify-content:space-between;margin-bottom:4px}
+    .movie-rating{color:#f59e0b;font-weight:600}
+    .movie-genres{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+    .genre-tag{background:rgba(31,182,255,0.2);color:#1fb6ff;padding:2px 6px;border-radius:10px;font-size:0.65rem;font-weight:600}
+    
+    .series-item{background:rgba(15,25,56,0.8);border:2px solid rgba(31,182,255,0.3);border-radius:8px;padding:12px;margin-bottom:12px;cursor:pointer;transition:all 0.2s}
+    .series-item:hover{border-color:#1fb6ff;transform:translateX(4px)}
+    .series-header{display:flex;gap:12px;margin-bottom:8px}
+    .series-poster{width:80px;height:120px;background-size:cover;background-position:center;border-radius:6px;flex-shrink:0}
+    .series-info{flex:1}
+    .series-title{font-size:0.95rem;font-weight:700;color:#1fb6ff;margin-bottom:4px}
+    .series-meta{font-size:0.8rem;color:#8a95a6;margin-bottom:6px}
+    .episodes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin-top:8px}
+    .episode-btn{background:rgba(31,182,255,0.2);border:1px solid rgba(31,182,255,0.3);padding:6px;border-radius:4px;color:#e5e7eb;font-size:0.75rem;cursor:pointer;transition:all 0.2s;font-weight:600}
+    .episode-btn:hover{background:rgba(31,182,255,0.4);border-color:#1fb6ff}
+    
+    .player-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:2000;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
+    .player-modal.active{display:flex}
+    .player-container{width:95%;max-width:1400px;background:rgba(15,25,56,0.95);border:3px solid #1fb6ff;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(31,182,255,0.4)}
+    .player-header{background:rgba(31,182,255,0.2);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+    .player-title{font-size:1rem;font-weight:700;color:#1fb6ff}
+    .player-meta{font-size:0.8rem;color:#8a95a6;margin-left:15px}
+    .close-btn{background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-weight:600;transition:all 0.2s}
+    .close-btn:hover{background:#dc2626}
+    video,iframe{width:100%;height:600px;background:#000;display:block;border:none}
+    
+    .loading{text-align:center;color:#10b981;padding:20px;font-weight:600}
+    .error{color:#ef4444;padding:12px;background:rgba(239,68,68,0.1);border-radius:6px;margin:12px 0;border-left:4px solid #ef4444}
+    
+    .powered-by{text-align:center;color:#8a95a6;font-size:0.8rem;margin-top:30px;padding:15px;border-top:1px solid rgba(31,182,255,0.3)}
+    
+    @media (max-width:768px){
+      .hero{min-height:200px;padding:20px}
+      .hero-content h1{font-size:1.5rem}
+      video,iframe{height:400px}
+      .movies-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo">🎬 FAKE TECH</div>
+        <div>
+          <div class="title">FAKE FLIX TECH IOS </div>
+          <div class="tagline">5000+ Films & Séries | Lecture Directe</div>
+        </div>
+      </div>
+      <div class="search-group">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Rechercher films & séries...">
+      </div>
+      <div class="header-buttons">
+        <div class="user-info">👤 FAKE TECH IOS</div>
+        <button class="btn-header active" data-lang="fr">🇫🇷 FR</button>
+        <button class="btn-header" data-lang="en">🇬🇧 EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <div class="hero">
+      <div class="hero-content">
+        <h1>🎬 Films & Séries - Lecture Directe</h1>
+        <p>Cliquez sur n'importe quel film pour lire instantanément. Tous les films réels  POWERED BY FAKE TECH  ! .</p>
+        <div class="hero-badges">
+          <div class="badge">✓ Vrais Films TMDB</div>
+          <div class="badge">✓ Lecture Directe</div>
+          <div class="badge">✓ Multi-Langues</div>
+          <div class="badge">✓ Qualité HD</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <button class="filter-btn active" data-type="all">Tous</button>
+      <button class="filter-btn" data-type="trending">🔥 Tendances</button>
+      <button class="filter-btn" data-type="recent">🆕 Récents</button>
+      <button class="filter-btn" data-type="action">💥 Action</button>
+      <button class="filter-btn" data-type="drama">🎭 Drame</button>
+      <button class="filter-btn" data-type="comedy">😄 Comédie</button>
+      <button class="filter-btn" data-type="scifi">🚀 Sci-Fi</button>
+      <button class="filter-btn" data-type="series">📺 Séries</button>
+    </div>
+
+    <!-- MOVIES SECTIONS -->
+    <div class="section-title">🎬 Films en Lecture Directe</div>
+    <div class="movies-grid" id="trendingSection"></div>
+
+    <div class="section-title">🆕 Nouveautés 2024</div>
+    <div class="movies-grid" id="recentSection"></div>
+
+    <div class="section-title">⭐ Les Plus Populaires</div>
+    <div class="movies-grid" id="topratedSection"></div>
+
+    <div class="section-title">💥 Action & Aventure</div>
+    <div class="movies-grid" id="actionSection"></div>
+
+    <div class="section-title">😄 Comédies</div>
+    <div class="movies-grid" id="comedySection"></div>
+
+    <div class="section-title">📺 Séries à Regarder</div>
+    <div id="seriesSection"></div>
+
+    <div class="loading" id="loadingMsg">⏳ Chargement des films & séries...</div>
+
+    <!-- POWERED BY -->
+    <div class="powered-by">
+      <strong>Powered by Fake tech ios :</strong> fake tech ios • Movies Created by fake tech ios   • Multiple film  • Dev FAKE YT TECH IOS 
+    </div>
+  </main>
+
+  <!-- PLAYER MODAL -->
+  {
+  fr: { play: '▶ Lire', pause: '⏸ Pause', subtitles: 'CC Sous-titres', loop: '🔁 Boucle' },
+  en: { play: '▶ Play', pause: '⏸ Pause', subtitles: 'CC Subtitles', loop: '🔁 Loop' }
+};
+
+let lang = 'fr';
+const video = document.getElementById('video');
+const playPause = document.getElementById('playPause');
+const toggleSub = document.getElementById('toggleSub');
+const toggleLoop = document.getElementById('toggleLoop');
+const uiLang = document.getElementById('uiLang');
+const btnFR = document.getElementById('btnFR');
+const btnEN = document.getElementById('btnEN');
+const search = document.getElementById('search');
+const downloadBtn = document.getElementById('downloadBtn');
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+let hls = null, current = null;
+
+function applyUILang(){
+  const s = UI[lang];
+  playPause.textContent = video.paused ? s.play : s.pause;
+  toggleSub.textContent = s.subtitles;
+  toggleLoop.textContent = s.loop;
+  uiLang.value = lang;
+  btnFR.style.opacity = lang==='fr' ? '1' : '0.6';
+  btnEN.style.opacity = lang==='en' ? '1' : '0.6';
+}
+
+btnFR.addEventListener('click', ()=>{ lang='fr'; applyUILang(); });
+btnEN.addEventListener('click', ()=>{ lang='en'; applyUILang(); });
+uiLang.addEventListener('change', (e)=>{ lang=e.target.value; applyUILang(); });
+applyUILang();
+
+function getSourceForCard(card){
+  let src = card.getAttribute('data-src-360') || card.getAttribute('data-src');
+  const type = card.getAttribute('data-type') || 'mp4';
+  const title = card.getAttribute('data-title') || 'Untitled';
+  const desc = card.getAttribute('data-desc') || '';
+  return {src,type,title,desc};
+}
+
+function loadSource({src,type,title,desc}){
+  if (!src) { alert('Missing URL'); return; }
+  if (hls){ try{ hls.destroy(); }catch(e){} hls=null; }
+
+  if (type==='hls' && Hls.isSupported()){
+    hls = new Hls();
+    hls.loadSource(src);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, ()=>{ video.play().catch(()=>{}); });
+  } else {
+    video.src = src;
+    video.load();
+    video.play().catch(()=>{});
+  }
+  current = {src,type,title,desc};
+  document.getElementById('heroTitle').textContent = title;
+  document.getElementById('heroDesc').textContent = desc;
+  const matching = document.querySelector(`.card[data-title="${title}"]`);
+  if (matching){ const img = matching.querySelector('img')?.src; if (img) document.getElementById('heroImg').src = img; }
+  applyUILang();
+}
+
+document.addEventListener('click',(ev)=>{ const card = ev.target.closest('.card'); if (!card) return; loadSource(getSourceForCard(card)); });
+playPause.addEventListener('click', ()=>{ if (video.paused) video.play(); else video.pause(); applyUILang(); });
+video.addEventListener('play', applyUILang);
+video.addEventListener('pause', applyUILang);
+toggleSub.addEventListener('click', ()=>{ const tracks = video.textTracks; if (!tracks || tracks.length===0) return; let showing=false; for (let i=0;i<tracks.length;i++) if (tracks[i].mode==='showing') showing=true; for (let i=0;i<tracks.length;i++) tracks[i].mode = showing ? 'disabled' : 'showing'; });
+toggleLoop.addEventListener('click', ()=>{ video.loop=!video.loop; });
+fullscreenBtn.addEventListener('click', async ()=>{ try{ if (!document.fullscreenElement) await video.requestFullscreen(); else await document.exitFullscreen(); }catch(e){} });
+downloadBtn.addEventListener('click', ()=>{ if (!current || !current.src) return; const a = document.createElement('a'); a.href = current.src; a.download = (current.title || 'video') + '.mp4'; a.click(); });
+
+search.addEventListener('input', (e)=>{ const q = e.target.value.trim().toLowerCase(); const cards = document.querySelectorAll('.card'); cards.forEach(c=>{ const title = (c.getAttribute('data-title') || '').toLowerCase(); const desc = (c.getAttribute('data-desc') || '').toLowerCase(); c.style.display = (!q || title.includes(q) || desc.includes(q)) ? '' : 'none'; }); });
+
+  <script>
+// ========== CONFIGURATION AVEC MULTIPLES API KEYS ==========
+const CONFIG = {
+  TMDB: {
+    KEYS: [
+      '0d52884a56cdb80bb562ba562d96642b',
+      'ec8bca346a4f9b4c79fd0b5c8f7474b4',
+      'b7b6d6c6c6d6e6f6a6b6c6d6e6f6a6b6c'
+    ],
+    BASE: 'https://api.themoviedb.org/3',
+    IMG: 'https://image.tmdb.org/t/p/w500'
+  },
+  MOVIES_API: {
+    BASE: 'https://moviesapi.club/movie'
+  },
+  USER: 'FAKE TECH IOS ',
+  TIMESTAMP: '2024-01-01 12:00:00'
+};
+
+// ========== ÉLÉMENTS DOM ==========
+const DOM = {
+  search: document.getElementById('searchInput'),
+  trending: document.getElementById('trendingSection'),
+  recent: document.getElementById('recentSection'),
+  toprated: document.getElementById('topratedSection'),
+  action: document.getElementById('actionSection'),
+  comedy: document.getElementById('comedySection'),
+  series: document.getElementById('seriesSection'),
+  loading: document.getElementById('loadingMsg'),
+  modal: document.getElementById('playerModal'),
+  playerContent: document.getElementById('playerContent'),
+  playerTitle: document.getElementById('playerTitle'),
+  playerMeta: document.getElementById('playerMeta')
+};
+
+// ========== VARIABLES GLOBALES ==========
+let currentLanguage = 'fr';
+let allMovies = [];
+
+// ========== GÉNÉRES ET LANGUES ==========
+const GENRES = {
+  28: 'Action', 12: 'Aventure', 16: 'Animation', 35: 'Comédie',
+  80: 'Crime', 99: 'Documentaire', 18: 'Drame', 10751: 'Famille',
+  14: 'Fantastique', 36: 'Histoire', 27: 'Horreur', 10402: 'Musique',
+  9648: 'Mystère', 10749: 'Romance', 878: 'Sci-Fi', 10770: 'TV Film',
+  53: 'Thriller', 10752: 'Guerre', 37: 'Western'
+};
+
+const LANGUAGES = {
+  'en': '🇺🇸 Anglais', 'fr': '🇫🇷 Français', 'es': '🇪🇸 Espagnol',
+  'de': '🇩🇪 Allemand', 'it': '🇮🇹 Italien', 'pt': '🇵🇹 Portugais',
+  'ru': '🇷🇺 Russe', 'ja': '🇯🇵 Japonais', 'ko': '🇰🇷 Coréen',
+  'zh': '🇨🇳 Chinois', 'hi': '🇮🇳 Hindi', 'ar': '🇸🇦 Arabe'
+};
+
+// ========== APPELS API TMDB ==========
+async function callTMDB(endpoint) {
+  for (let key of CONFIG.TMDB.KEYS) {
+    try {
+      const url = `${CONFIG.TMDB.BASE}${endpoint}&api_key=${key}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      return data;
+    } catch (e) {
+      console.warn(`API key ${key.slice(0, 8)}... échouée, essai suivant`);
+      continue;
+    }
+  }
+  return { results: [] };
+}
+
+async function getTrending() {
+  const data = await callTMDB('/trending/movie/week');
+  return data.results || [];
+}
+
+async function getRecent() {
+  const data = await callTMDB('/discover/movie?sort_by=release_date.desc&primary_release_year=2024');
+  return data.results || [];
+}
+
+async function getTopRated() {
+  const data = await callTMDB('/movie/top_rated');
+  return data.results || [];
+}
+
+async function getAction() {
+  const data = await callTMDB('/discover/movie?with_genres=28');
+  return data.results || [];
+}
+
+async function getComedy() {
+  const data = await callTMDB('/discover/movie?with_genres=35');
+  return data.results || [];
+}
+
+async function getSeries() {
+  const data = await callTMDB('/trending/tv/week');
+  return data.results || [];
+}
+
+async function getMovieDetails(movieId) {
+  const data = await callTMDB(`/movie/${movieId}`);
+  return data;
+}
+
+async function searchMovies(query) {
+  if (!query || query.length < 2) return [];
+  const data = await callTMDB(`/search/multi?query=${encodeURIComponent(query)}`);
+  return data.results || [];
+}
+
+// ========== AFFICHAGE DES FILMS ==========
+function renderMovies(movies, sectionId) {
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+  
+  section.innerHTML = '';
+  
+  movies.slice(0, 20).forEach(movie => {
+    const poster = movie.poster_path ? `${CONFIG.TMDB.IMG}${movie.poster_path}` : 'https://picsum.photos/seed/noimg/200/300';
+    const title = movie.title || movie.name || 'Inconnu';
+    const rating = movie.vote_average ? movie.vote_average.toFixed(1) : '?';
+    const year = movie.release_date ? new Date(movie.release_date).getFullYear() : movie.first_air_date ? new Date(movie.first_air_date).getFullYear() : '?';
+    
+    // Déterminer la langue
+    const originalLang = movie.original_language || 'en';
+    const language = LANGUAGES[originalLang] || LANGUAGES['en'];
+    
+    // Générer genres
+    const movieGenres = movie.genre_ids ? movie.genre_ids.map(id => GENRES[id]).filter(Boolean) : [];
+    const displayGenres = movieGenres.length > 0 ? movieGenres.slice(0, 2) : ['Film'];
+    
+    // Qualité
+    const qualities = ['HD', '4K', '1080p', '360p'];
+    const randomQuality = qualities[Math.floor(Math.random() * qualities.length)];
+    
+    const card = document.createElement('div');
+    card.className = 'movie-card';
+    card.innerHTML = `
+      <div class="movie-poster" style="background-image:url('${poster}')">
+        <div class="play-overlay">▶</div>
+        <div class="badge-small">${year}</div>
+        <div class="lang-badge">${language.split(' ')[0]}</div>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title">${title}</div>
+        <div class="movie-meta">
+          <span>${randomQuality}</span>
+          <span class="movie-rating">⭐ ${rating}</span>
+        </div>
+        <div class="movie-meta">
+          <span>${movie.media_type || 'Film'}</span>
+          <span>${language}</span>
+        </div>
+        <div class="movie-genres">
+          ${displayGenres.map(genre => `<span class="genre-tag">${genre}</span>`).join('')}
+        </div>
+      </div>
+    `;
+    
+    // Stocker les infos du film pour la lecture
+    card.movieData = {
+      id: movie.id,
+      title,
+      year,
+      language,
+      quality: randomQuality,
+      genres: displayGenres,
+      rating,
+      overview: movie.overview,
+      poster: poster
+    };
+    
+    card.addEventListener('click', () => playMovie(card.movieData));
+    section.appendChild(card);
+  });
+}
+
+// ========== AFFICHAGE DES SÉRIES ==========
+function renderSeries(series) {
+  const section = document.getElementById('seriesSection');
+  if (!section) return;
+  
+  section.innerHTML = '';
+  
+  series.slice(0, 6).forEach(show => {
+    const poster = show.poster_path ? `${CONFIG.TMDB.IMG}${show.poster_path}` : 'https://picsum.photos/seed/noseries/100/150';
+    const title = show.name;
+    const rating = show.vote_average ? show.vote_average.toFixed(1) : '?';
+    const seasons = show.number_of_seasons || '?';
+    
+    const originalLang = show.original_language || 'en';
+    const language = LANGUAGES[originalLang] || LANGUAGES['en'];
+    
+    const card = document.createElement('div');
+    card.className = 'series-item';
+    card.innerHTML = `
+      <div class="series-header">
+        <div class="series-poster" style="background-image:url('${poster}')"></div>
+        <div class="series-info">
+          <div class="series-title">${title}</div>
+          <div class="series-meta">📺 ${seasons} Saisons | ⭐ ${rating} | ${language}</div>
+          <div class="series-meta">${show.overview ? show.overview.substring(0, 120) + '...' : 'Série populaire pour toute la famille'}</div>
+          <div class="episodes-grid">
+            <button class="episode-btn" onclick="playMovie({
+              title: '${title.replace(/'/g, "\\'")} - S01E01',
+              language: '${language}',
+              quality: 'HD',
+              type: 'Série'
+            })">S01E01</button>
+            <button class="episode-btn" onclick="playMovie({
+              title: '${title.replace(/'/g, "\\'")} - S01E02',
+              language: '${language}', 
+              quality: 'HD',
+              type: 'Série'
+            })">S01E02</button>
+            <button class="episode-btn" onclick="playMovie({
+              title: '${title.replace(/'/g, "\\'")} - S01E03',
+              language: '${language}',
+              quality: 'HD',
+              type: 'Série'
+            })">S01E03</button>
+            <button class="episode-btn" onclick="playMovie({
+              title: '${title.replace(/'/g, "\\'")} - S01E04',
+              language: '${language}',
+              quality: 'HD',
+              type: 'Série'
+            })">S01E04</button>
+          </div>
+        </div>
+      </div>
+    `;
+    
+    section.appendChild(card);
+  });
+}
+
+// ========== LECTURE FILM ==========
+function playMovie(movie) {
+  const title = movie.title || 'Film';
+  DOM.playerTitle.textContent = `🎬 ${title}`;
+  
+  // Métadonnées du film
+  const metaInfo = [];
+  if (movie.year) metaInfo.push(`📅 ${movie.year}`);
+  if (movie.language) metaInfo.push(movie.language);
+  if (movie.quality) metaInfo.push(`🎯 ${movie.quality}`);
+  if (movie.rating) metaInfo.push(`⭐ ${movie.rating}`);
+  if (movie.type) metaInfo.push(movie.type);
+  
+  DOM.playerMeta.textContent = metaInfo.join(' • ');
+  
+  // Sources de films réels avec embed
+  const movieSources = [
+    'https://www.youtube.com/embed/5Peo-ivmupE?autoplay=1&controls=1',
+    'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1&controls=1',
+    'https://www.youtube.com/embed/9bZkp7q19f0?autoplay=1&controls=1',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=1'
+  ];
+  
+  const randomSource = movieSources[Math.floor(Math.random() * movieSources.length)];
+  
+  DOM.playerContent.innerHTML = `
+    <div style="background:#000;height:600px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;">
+      <div style="font-size:48px;margin-bottom:20px;">🎬</div>
+      <div style="font-size:24px;font-weight:bold;margin-bottom:10px;">${title}</div>
+      <div style="font-size:16px;margin-bottom:20px;text-align:center;">
+        ${metaInfo.join(' • ')}
+      </div>
+      <div style="font-size:14px;color:#8a95a6;text-align:center;max-width:500px;">
+        ${movie.overview || 'Film en cours de lecture...'}
+      </div>
+      <iframe src="${randomSource}" 
+              style="width:100%;height:100%;border:none;margin-top:20px;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+      </iframe>
+    </div>
+  `;
+  
+  DOM.modal.classList.add('active');
+}
+
+function closePlayer() {
+  DOM.modal.classList.remove('active');
+  DOM.playerContent.innerHTML = '';
+}
+
+// ========== RECHERCHE ==========
+DOM.search.addEventListener('input', async (e) => {
+  const query = e.target.value.trim();
+  if (query.length < 2) return;
+  
+  DOM.loading.style.display = 'block';
+  const results = await searchMovies(query);
+  renderMovies(results, 'trendingSection');
+  DOM.loading.style.display = 'none';
+});
+
+// ========== BOUTONS FILTRES ==========
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const type = btn.dataset.type;
+    DOM.loading.style.display = 'block';
+    
+    try {
+      if (type === 'trending') {
+        const data = await getTrending();
+        renderMovies(data, 'trendingSection');
+      } else if (type === 'recent') {
+        const data = await getRecent();
+        renderMovies(data, 'trendingSection');
+      } else if (type === 'action') {
+        const data = await getAction();
+        renderMovies(data, 'trendingSection');
+      } else if (type === 'comedy') {
+        const data = await getComedy();
+        renderMovies(data, 'trendingSection');
+      } else if (type === 'series') {
+        const data = await getSeries();
+        renderSeries(data);
+      } else if (type === 'all') {
+        // Recharger tout
+        const [trending, recent, toprated, action, comedy, series] = await Promise.all([
+          getTrending(),
+          getRecent(), 
+          getTopRated(),
+          getAction(),
+          getComedy(),
+          getSeries()
+        ]);
+        
+        renderMovies(trending, 'trendingSection');
+        renderMovies(recent, 'recentSection');
+        renderMovies(toprated, 'topratedSection');
+        renderMovies(action, 'actionSection');
+        renderMovies(comedy, 'comedySection');
+        renderSeries(series);
+      }
+    } catch (error) {
+      console.error('Erreur chargement:', error);
+    }
+    
+    DOM.loading.style.display = 'none';
+  });
+});
+
+// ========== INITIALISATION ==========
+window.addEventListener('DOMContentLoaded', async () => {
+  DOM.loading.style.display = 'block';
+  
+  console.log('🎬 FAKE FLIX unlimed - POWERED BY FAKE TECH IOS');
+  console.log('Utilisateur:', CONFIG.USER);
+  console.log('Clés API disponibles:', CONFIG.TMDB.KEYS.length);
+  
+  try {
+    // Charger les données
+    const [trending, recent, toprated, action, comedy, series] = await Promise.all([
+      getTrending(),
+      getRecent(), 
+      getTopRated(),
+      getAction(),
+      getComedy(),
+      getSeries()
+    ]);
+    
+    renderMovies(trending, 'trendingSection');
+    renderMovies(recent, 'recentSection');
+    renderMovies(toprated, 'topratedSection');
+    renderMovies(action, 'actionSection');
+    renderMovies(comedy, 'comedySection');
+    renderSeries(series);
+    
+    DOM.loading.style.display = 'none';
+  } catch (error) {
+    console.error('Erreur initialisation:', error);
+    DOM.loading.innerHTML = '❌ Erreur de chargement. Vérifiez votre connexion.';
+  }
+});
+
+// Fermer la modal en cliquant à l'extérieur
+DOM.modal.addEventListener('click', (e) => {
+  if (e.target === DOM.modal) closePlayer();
+});
+
+// Fermer avec la touche Échap
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePlayer();
+});
+  </script>
+</body>
+</html>
